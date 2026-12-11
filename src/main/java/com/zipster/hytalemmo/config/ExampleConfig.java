@@ -1,4 +1,4 @@
-package dev.hytalemodding.config;
+package com.zipster.hytalemmo.config;
 
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
