@@ -26,6 +26,8 @@ public class ClassCommand extends AbstractCommandCollection {
         this.classManager = classManager;
 
         addSubCommand(new SetClassCommand());
+        addSubCommand(new ClassInfoCommand());
+        addSubCommand(new ClearClassCommand());
     }
 
 
@@ -61,6 +63,43 @@ public class ClassCommand extends AbstractCommandCollection {
             }else{
                 context.sendMessage(Message.raw("Invalid Class Name"));
             }
+        }
+    }
+
+    class ClassInfoCommand extends AbstractPlayerCommand {
+
+        public ClassInfoCommand() {
+            super("info", "See your player class");
+        }
+
+        @Override
+        protected void execute(@Nonnull CommandContext context,
+                               @Nonnull Store<EntityStore> store,
+                               @Nonnull Ref<EntityStore> ref,
+                               @Nonnull PlayerRef playerRef,
+                               @Nonnull World world) {
+
+            UUID playerID = playerRef.getUuid();
+            context.sendMessage(Message.raw("Your class is: " + classManager.getClass(playerID).getDisplayName()));
+        }
+    }
+
+    class ClearClassCommand extends AbstractPlayerCommand {
+
+        public ClearClassCommand() {
+            super("clear", "Reset your player class");
+        }
+
+        @Override
+        protected void execute(@Nonnull CommandContext context,
+                               @Nonnull Store<EntityStore> store,
+                               @Nonnull Ref<EntityStore> ref,
+                               @Nonnull PlayerRef playerRef,
+                               @Nonnull World world) {
+
+            UUID playerID = playerRef.getUuid();
+            classManager.clearClass(playerID);
+            context.sendMessage(Message.raw("Your class has been reset to: " + classManager.getClass(playerID).getDisplayName()));
         }
     }
 }
